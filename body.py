@@ -18,7 +18,7 @@ class body:
 
 	def getx():
 		return x
-
+        
 	def gety():
 		return y
 
