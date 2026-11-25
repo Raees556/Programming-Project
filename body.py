@@ -1,80 +1,80 @@
 import math
 import pygame
 sqrt2 = 1.4142135623730950488016887242096980785696718753769
-
+G = 6.67 * 10 ** (-11)
+dt =0.01
 
 class body:
-	def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass):
-		self.radius = myrad
-		self.x = myxpos
-		self.y = myypos
-		self.colour = mycol
-		self.surface = mysurf
-		self.mass = mymass #initialises the body object
-            
+    def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass):
+        self.radius = myrad
+        self.x = myxpos
+        self.y = myypos
+        self.colour = mycol
+        self.surface = mysurf
+        self.mass = mymass #initialises the body object
+    
     def draw(self):
-        pygame.draw.circle(surface,colour,[xposition,yposition],radius)
+        pygame.draw.circle(self.surface,self.colour,[self.x,self.y],self.radius)
     #draws the body as a circle on the given surface with a specific colour
 
-	def getx():
-		return x
+    def getx(self):
+        return self.x
         
-	def gety():
-		return y
+    def gety(self):
+        return self.y
 
-	def changecolour(newcol):
-		colour = newcol
+    def changecolour(self,newcol):
+        colour = newcol
 
-	def getmass():
-		return mass
-	
-	def setmass(newmass):
-		mass = newmass
+    def getmass(self):
+        return self.mass
+    
+    def setmass(self,newmass):
+        mass = newmass
 
-	def updatepos(newx,newy):
-		xposition = newx
-		yposition = newy #I will have to run body.draw() after this each time when I want to animate it
+    def updatepos(self,newx,newy):
+        xposition = newx
+        yposition = newy #I will have to run body.draw() after this each time when I want to animate it
 
 
 class satellite(body):
-    def __init__(mysunxpos,mysunypos,mymb,myv0,mythetas):
-        super.new()
-        sunxpos = mysnuxpos
-        sunypos = mysunypos
-        mb = mymb
-        dx = sunxpos - x
-        dy = sunypos - y
-        distance = math.sqrt((dx^2)+(dy^2))
-        v = myv0
-        thetas = mythetas
-        vx = v*math.cos(thetas)
-        vy = v*math.sin(thetas)
-        G = 6.67 * 10 ** (-11)
+    def __init__(self,mysunxpos,mysunypos,mymb,myv0,mythetas):
+        super.new(self)
+        self.sunxpos = mysunxpos
+        self.sunypos = mysunypos
+        self.mb = mymb
+        self.dx = self.sunxpos - self.x
+        self.dy = self.sunypos - self.y
+        self.distance = math.sqrt((self.dx^2)+(self.dy^2))
+        self.v = myv0
+        self.thetas = mythetas
+        self.vx = self.v*math.cos(self.thetas)
+        self.vy = self.v*math.sin(self.thetas)
 
-    def updatedistance():
-        dx = sunxpos - x
-        dy = sunypos - y
-        distance = math.sqrt((dx^2)+(dy^2))
+    def updatedistance(self):
+        dx = self.sunxpos - self.x
+        dy = self.sunypos - self.y
+        distance = math.sqrt((self.dx^2)+(self.dy^2))
 
-    def getdistance():
-        return distance
+    def getdistance(self):
+        return self.distance
 
-    def calcf():
-        f = (G*mb*mass) / distance*distance
-        fx =  f * (dx/distance)
-        fy = f * (dy/distance)
+    def calcf(self):
+        f = (G* self.mb *self.mass) / self.distance*self.distance
+        fx =  f * (self.dx/self.distance)
+        fy = f * (self.dy/self.distance)
         return(fx,fy)
 
 
-    def calcacc():
-        fx,fy = calcf()
-        ax = Fx/ms
-        ay = Fy/ms
+    def calcacc(self):
+        fx,fy = self.calcf()
+        ax = fx/self.mass
+        ay = fy/self.mass
         return(ax,ay)
 
 
-    def euler():
-        ax,ay = calcacc()
+    def euler(self):
+        ax,ay = self.calcacc()
         vx = vx + ax * dt
         vy = vy + ay * dt
         x = x + vx * dt
@@ -82,8 +82,8 @@ class satellite(body):
         satellite.updatepos(x,y)
         satellite.updatedistance()
 
-    def verlet(v0,x,y,distance2,thetas,mb,ms,dt):
-        ax,ay = calcacc()
+    def verlet(self):
+        ax,ay = self.calcacc()
         x = x + vx*dt + 0.5 * ax * dt * dt
         y = y + vy*dt + 0.5 * ay * dt * dt
         vx = vx + ax * dt
@@ -91,15 +91,16 @@ class satellite(body):
         satellite.updatepos(x,y)
         satellite.updatedistance()
 
-    def RK4():
+    def RK4(self):
           z = 0
     #run RK4 integrator - will need to be run once for velocity and once again for acceleration
     
-    def circular():
-        vcx2 = (G * mb) / dx
-        vcy2 = (G * mb) / dy
+    def circular(self):
+        vcx2 = (G * self.mb) / self.dx
+        vcy2 = (G * self.mb) / self.dy
         vc = math.sqrt(vcx2 + vcy2)
-
-    def escape():
-        vc = circular()
+        return(vc)
+    
+    def escape(self):
+        vc = self.circular()
         return (vc * sqrt2)
