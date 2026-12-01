@@ -31,7 +31,7 @@ while running:
             #draw satellites
 
 
-        screen.fill((47,40,94))
-        pygame.display.flip()
-        
-        clock.tick(30) # limits the FPS to 30
+    screen.fill((47,40,94))
+    pygame.display.flip()
+
+    clock.tick(30) # limits the FPS to 30
