@@ -14,7 +14,7 @@ running = True
 
 while running:
 
-
+    
 
     event = pygame.event.poll()
     for event in pygame.event.get():
