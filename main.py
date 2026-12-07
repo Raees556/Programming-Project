@@ -1,11 +1,17 @@
 import pygame
+import math
+from body import *
+
+width = 1000
+height = 600
 
 pygame.init()
-screen = pygame.display.set_mode((600, 600))
+screen = pygame.display.set_mode((width, height))
 clock = pygame.time.Clock()
 # initialise pygame menus and buttons
 
-
+#myrad,myxpos,myypos,mycol,mysurf,mymass
+sun = body(6.96*10**8, width/2,height/2, [245, 142, 20],screen,5.97*10**24)
 
 dt = 0.01 #the physics time step
 
@@ -32,6 +38,7 @@ while running:
 
 
     screen.fill((47,40,94))
+    sun.draw()
     pygame.display.flip()
 
     clock.tick(30) # limits the FPS to 30

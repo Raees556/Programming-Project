@@ -14,7 +14,7 @@ class body:
         self.mass = mymass #initialises the body object
     
     def draw(self):
-        pygame.draw.circle(self.surface,self.colour,[self.x,self.y],self.radius)
+        pygame.draw.circle(self.surface,self.colour,[self.x,self.y],(self.radius)/(1*10**7))
     #draws the body as a circle on the given surface with a specific colour
 
     def getx(self):
