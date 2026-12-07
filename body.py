@@ -15,7 +15,7 @@ class body:
     
     def draw(self):
         pygame.draw.circle(self.surface,self.colour,[self.x,self.y],(self.radius)/(1*10**7))
-    #draws the body as a circle on the given surface with a specific colour
+    #draws the body as a circle on the given surface with a specific colour, scaling it down by 10^7
 
     def getx(self):
         return self.x
