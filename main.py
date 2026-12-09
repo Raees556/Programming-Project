@@ -14,7 +14,7 @@ menu_colour = (212, 210, 210)
 menu_width = 0.4*width - width*0.2
 menu_height = 0.4*height - height*0.2
 menu_left = 0.6*width
-menu_top = height - 0.2*height
+menu_top = 0.2*height
 menu_rectangle = (menu_left,menu_top),(menu_width,menu_height)
 
 
