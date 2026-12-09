@@ -1,23 +1,32 @@
 import pygame
 import math
 from body import *
-
-width = 1000
-height = 600
-
 pygame.init()
+
+width = 1400
+height = 800
+
+
 screen = pygame.display.set_mode((width, height))
+screen.fill((47,40,94))
 clock = pygame.time.Clock()
 
 # initialise pygame menus and buttons
+#menu definition
+
 menu_colour = (212, 210, 210)
-menu_width = 0.4*width - width*0.2
-menu_height = 0.4*height - height*0.2
-menu_left = 0.6*width
-menu_top = 0.2*height
-menu_rectangle = (menu_left,menu_top),(menu_width,menu_height)
+menu_width = 0.35* width
+menu_height = 0.95*height
+menu_left = 0.625*width
+menu_top = 0.025*height
 
+menu = pygame.Surface((menu_width,menu_height))
 
+menu_rectangle = pygame.Rect((0,0),(menu_width,menu_height))
+#draw rectangle for menu
+pygame.draw.rect(menu,menu_colour,menu_rectangle)
+
+screen.blit(menu,(menu_left,menu_top))
 
 
 #myrad,myxpos,myypos,mycol,mysurf,mymass
@@ -28,6 +37,8 @@ dt = 0.01 #the physics time step
 clock = pygame.time.Clock()
 running = True
 
+
+pygame.display.flip()
 while running:
 
     
@@ -47,9 +58,8 @@ while running:
             #draw satellites
 
 
-    screen.fill((47,40,94))
+    
     sun.draw()
-    pygame.draw.rect(screen,menu_colour,(menu_left,menu_top,menu_width,menu_height))
     pygame.display.flip()
 
     clock.tick(30) # limits the FPS to 30
