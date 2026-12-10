@@ -8,12 +8,11 @@ height = 800
 
 
 screen = pygame.display.set_mode((width, height))
-screen.fill((47,40,94))
+#screen.fill((47,40,94))
 clock = pygame.time.Clock()
 
 # initialise pygame menus and buttons
 #menu definition
-
 menu_colour = (212, 210, 210)
 menu_width = 0.35* width
 menu_height = 0.95*height
@@ -25,18 +24,32 @@ menu = pygame.Surface((menu_width,menu_height))
 menu_rectangle = pygame.Rect((0,0),(menu_width,menu_height))
 #draw rectangle for menu
 pygame.draw.rect(menu,menu_colour,menu_rectangle)
-
+#blit menu onto screen
 screen.blit(menu,(menu_left,menu_top))
 
 
+#animation window definition
+animation_window_colour = (47,40,94)
+animation_window_width = 0.6*width
+animation_window_height  = height
+animation_window_left = 0
+animation_window_top =0
+
+animation_window = pygame.Surface((animation_window_width, animation_window_height))
+animation_rectangle = pygame.Rect((animation_window_left,animation_window_top),(animation_window_width,animation_window_height))
+pygame.draw.rect(animation_window,animation_window_colour,animation_rectangle)
+screen.blit(animation_window,(animation_window_left,animation_window_top))
+
+
 #myrad,myxpos,myypos,mycol,mysurf,mymass
-sun = body(6.96*10**8, width/2,height/2, [245, 142, 20],screen,5.97*10**24)
+sun = body(6.96*10**8, animation_window_width/2,animation_window_height/2, [245, 142, 20],animation_window,5.97*10**24)
+sun.draw()
+
 
 dt = 0.01 #the physics time step
 
 clock = pygame.time.Clock()
 running = True
-
 
 pygame.display.flip()
 while running:
@@ -56,10 +69,8 @@ while running:
             #update pygame graphics
             #check for collisions
             #draw satellites
-
-
     
-    sun.draw()
+    screen.blit(animation_window,(animation_window_left,animation_window_top))
     pygame.display.flip()
 
     clock.tick(30) # limits the FPS to 30
