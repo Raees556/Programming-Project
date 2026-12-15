@@ -46,6 +46,8 @@ sun = body(6.96*10**8, animation_window_width/2,animation_window_height/2, [245,
 sun.draw()
 
 earth = satellite(6.37*10**6, animation_window_width/2 + 50,animation_window_height/2+ 50, [58, 179, 242],animation_window,5.97*10**24,animation_window_width/2,animation_window_height/2,1.99*10**30,0,0)
+
+
 earth.draw()
 
 dt = 0.01 #the physics time step
