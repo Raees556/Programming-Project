@@ -1,5 +1,6 @@
 import math
 import pygame
+from main import surfaces
 
 #initialising constants
 sqrt2 = 1.4142135623730950488016887242096980785696718753769
@@ -8,13 +9,44 @@ G = 6.67 * 10 ** (-11) # gravitational constant
 dt =0.01 # maths timestep
 
 class body: #this is the parent class for any object in the simulation. This can either be a "sun" or satellite
+    global surfaces
     def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass):
-        self.radius = myrad
-        self.x = myxpos #xposition
-        self.y = myypos # yposition
-        self.colour = mycol
-        self.surface = mysurf #surface it will be drawn on
-        self.mass = mymass #mass of body
+        try :
+            self.radius = float(myrad)
+        except ValueError:
+            print("Error: radius must be a number")
+        
+        try:
+            self.x = float(myxpos) #xposition
+        except ValueError:
+            print("Error: x position must be a number")
+        
+        try:
+            self.y = float(myypos) #yposition
+        except ValueError:
+            print("Error: y position must be a number")
+        
+        try:
+            self.mass = float(mymass) #mass of body
+        except ValueError:
+            print("Error: mass must be a number")
+
+        if isinstance(mycol,list) and len(mycol) == 3:
+            flag = True
+            for i in mycol:
+                if not isinstance(i,int):
+                    flag = False
+            if flag:
+                self.colour = mycol
+            else:
+                print("Error: colour must be a list of 3 integers")
+        else:
+            print("Error: colour must be a list of 3 integers")
+
+        if mysurf in surfaces:
+            self.surface = mysurf #surface it will be drawn on
+        else:
+            print("Error: surface is not defined")
     
     def draw(self):
         pygame.draw.circle(self.surface,self.colour,[self.x,self.y],(self.radius)/(1*10**7))
