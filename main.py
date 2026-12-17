@@ -1,6 +1,6 @@
 import pygame
 import math
-from body import *
+from classes import *
 pygame.init()
 
 

@@ -1,6 +1,5 @@
 import math
 import pygame
-from main import surfaces
 
 #initialising constants
 sqrt2 = 1.4142135623730950488016887242096980785696718753769
@@ -9,7 +8,6 @@ G = 6.67 * 10 ** (-11) # gravitational constant
 dt =0.01 # maths timestep
 
 class body: #this is the parent class for any object in the simulation. This can either be a "sun" or satellite
-    global surfaces
     def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass):
         try :
             self.radius = float(myrad)
