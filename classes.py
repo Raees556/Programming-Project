@@ -1,33 +1,50 @@
 import math
 import pygame
+from surfaces import *
 
 #initialising constants
 sqrt2 = 1.4142135623730950488016887242096980785696718753769
 #math.sqrt function is inefficient, so I have a variable to hold sqrt2 so that I do not have to run it each time
+ 
 G = 6.67 * 10 ** (-11) # gravitational constant
 dt =0.01 # maths timestep
 
 class body: #this is the parent class for any object in the simulation. This can either be a "sun" or satellite
+    global surfaces_list
     def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass):
+
         try :
             self.radius = float(myrad)
+            if myrad/(1*10**7) < 1:
+                self.draw_radius = 50
+            elif myrad/(1*10**7) < 50:
+                self.draw_radius = 100
+            else:
+                self.draw_radius = 150
+                # draws the body with a set radius according to its real radius, so that scaling is consistent
+        
         except ValueError:
             print("Error: radius must be a number")
+            self.radius = 0
+            self.draw_radius = 0
         
         try:
             self.x = float(myxpos) #xposition
         except ValueError:
             print("Error: x position must be a number")
+            self.x = 0
         
         try:
             self.y = float(myypos) #yposition
         except ValueError:
             print("Error: y position must be a number")
+            self.y = 0
         
         try:
             self.mass = float(mymass) #mass of body
         except ValueError:
             print("Error: mass must be a number")
+            self.mass = 0
 
         if isinstance(mycol,list) and len(mycol) == 3:
             flag = True
@@ -38,17 +55,22 @@ class body: #this is the parent class for any object in the simulation. This can
                 self.colour = mycol
             else:
                 print("Error: colour must be a list of 3 integers")
+                self.colour = [0,0,0]
         else:
             print("Error: colour must be a list of 3 integers")
+            self.colour = [0,0,0]
 
-        if mysurf in surfaces:
+        if mysurf in surfaces_list:
             self.surface = mysurf #surface it will be drawn on
         else:
             print("Error: surface is not defined")
+            self.surface = None
     
+
+
     def draw(self):
-        pygame.draw.circle(self.surface,self.colour,[self.x,self.y],(self.radius)/(1*10**7))
-    #draws the body as a circle on the given surface with a specific colour, scaling it down by 10^7
+        pygame.draw.circle(self.surface,self.colour,[self.x,self.y],(self.draw_radius))
+    #draws the body as a circle on the given surface with a specific colour.
 
 
 
@@ -80,28 +102,59 @@ class body: #this is the parent class for any object in the simulation. This can
 class satellite(body): # Class for satellites
     def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass,mysunxpos,mysunypos,my_sun_mass,myv0,mytheta):
         super().__init__(myrad,myxpos,myypos,mycol,mysurf,mymass) # Constructor for parent class
-        
-        self.sunxpos = mysunxpos
-        self.sunypos = mysunypos #coordinates of the satellite's sun
-        
-        self.mb = my_sun_mass #mb is the mass of the sun the satellite is orbiting
-        self.dx = self.sunxpos - self.x
 
-        self.dy = self.sunypos - self.y # dx and dy hold the distance in x and y coordinates from the sun
-        self.distance = math.sqrt((self.dx**2)+(self.dy**2) )# distance is the distance between the sun and the satellite 
+        try :
+            self.sunxpos = float(mysunxpos) #x position of sun that it orbits
+        except ValueError:
+            print("Error: sun x position must be a number")
+            self.sunxpos = 0
         
-        self.v = myv0 # initial velocity
-        self.theta = mytheta # angle of velocity - measured clockwise from the y axis of the satellite
+        try:
+            self.sunypos = float(mysunypos) #y position of sun that it orbits
+        except ValueError:
+            print("Error: sun y position must be a number")
+            self.sunypos = 0
+
+        try:
+            self.mb = float(my_sun_mass) # mass of the sun that it orbits
+        except ValueError:
+            print("Error: sun mass must be a number")
+            self.mb = 0
         
+        try:
+            self.dx = float(self.sunxpos) - float(self.x) # x distance between the sun and the satellite
+        except ValueError:
+            print("Error: sun x position must be a number")
+            self.dx = 0
+
+        try:
+            self.dy = float(self.sunypos) - float(self.y)# y distance between the sun and the satellite
+        except ValueError:
+            print("Error: sun y position must be a number")
+            self.dy = 0
+
+        self.distance = math.sqrt((self.dx**2)+(self.dy**2) )# distance is the distance between the sun and the satellite
+
+        try:
+            self.v = float(myv0) # initial velocity
+        except ValueError:
+            print("Error: initial velocity must be a number")
+            self.v = 0
+
+        try:
+            self.theta = float(mytheta) # angle of velocity - measured clockwise from the y axis of the satellite
+        except ValueError:
+            print("Error: angle must be a number")
+            self.theta = 0
+
         self.vx = self.v*math.cos(self.theta)
-        self.vy = self.v*math.sin(self.theta) #x and y coordinates of initial velocity
-
+        self.vy = self.v*math.sin(self.theta) #x and y componentsof initial velocity
 
 
     def updatedistance(self):
         self.dx = self.sunxpos - self.x
         self.dy = self.sunypos - self.y
-        self.distance = math.sqrt((self.dx^2)+(self.dy^2))
+        self.distance = math.sqrt((self.dx**2)+(self.dy**2))
         #updating distance from the sun - as this will change as the satellite moves
 
 
