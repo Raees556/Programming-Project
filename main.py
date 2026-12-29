@@ -10,7 +10,7 @@ running = True
 clock = pygame.time.Clock()
 
 #myrad,myxpos,myypos,mycol,mysurf,mymass
-sun = body(6.96*10**8, centre_x, centre_y, [245, 142, 20],animation_window,1.99*10**30)
+sun = body(6.96*10**8, 0,0, [245, 142, 20],animation_window,1.99*10**30)
 sun.draw()
 
 #test sun object
@@ -18,7 +18,19 @@ sun.draw()
 earth = satellite(6.37*10**6, sun.getx() + 149.6*10**9, sun.gety(), [58, 179, 242],animation_window,5.97*10**24,centre_x,centre_y,1.99*10**30,0,0)
 earth.draw()
 
-test()
+print(earth.distance)
+print(earth.draw_radius)
+print(sun.draw_radius)
+print(earth.draw_x)
+print(earth.draw_y)
+print(sun.draw_x)
+print(sun.draw_y)
+print(earth.getx())
+print(earth.gety())
+print(sun.getx())
+print(sun.gety())
+
+#test()
 
 
 

@@ -10,7 +10,7 @@ G = 6.67 * 10 ** (-11) # gravitational constant
 dt =0.01 # maths timestep
 
 zoom = 1 # zoom factor for drawing, 1 = no zoom, 2 = 2x zoom, 0.5 = 0.5x zoom
-metres_per_pixel = 1*10**7 #scaling factor for drawing, 1 pixel = 10^7 metres
+metres_per_pixel = 1*10**9 #scaling factor for drawing, 1 pixel = 10^11 metres
 
 
 class body: #this is the parent class for any object in the simulation. This can either be a "sun" or satellite
@@ -19,9 +19,9 @@ class body: #this is the parent class for any object in the simulation. This can
 
         try :
             self.radius = float(myrad)
-            self.draw_radius = self.radius/metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
-            if self.draw_radius < 40: #if the draw radius is less than 40 pixels, it will not be visible, so I will set it to 40 pixels
-                self.draw_radius = 40
+            self.draw_radius = self.radius * zoom /metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
+            if self.draw_radius < 20: #if the draw radius is less than 20 pixels, it will not be visible, so I will set it to 20 pixels
+                self.draw_radius = 20
         except ValueError:
             print("Error: radius must be a number")
             self.radius = 0
@@ -30,7 +30,7 @@ class body: #this is the parent class for any object in the simulation. This can
         
         try:
             self.x = float(myxpos) #xposition
-            self.draw_x = self.x/metres_per_pixel #draw_x is the x position in pixels, so that it can be drawn on the surface
+            self.draw_x = centre_x + zoom * self.x/metres_per_pixel #draw_x is the x position in pixels, so that it can be drawn on the surface. Shifted to the centre of the screen
         except ValueError:
             print("Error: x position must be a number")
             self.x = 0
@@ -39,7 +39,7 @@ class body: #this is the parent class for any object in the simulation. This can
         
         try:
             self.y = float(myypos) #yposition
-            self.draw_y = self.y/metres_per_pixel #draw_y is the y position in pixels, so that it can be drawn on the surface
+            self.draw_y = centre_y + zoom * self.y/metres_per_pixel #draw_y is the y position in pixels, so that it can be drawn on the surface. Shfted to the centre of the screen
         except ValueError:
             print("Error: y position must be a number")
             self.y = 0
@@ -77,7 +77,7 @@ class body: #this is the parent class for any object in the simulation. This can
 
 
     def draw(self):
-        pygame.draw.circle(self.surface,self.colour,[self.x,self.y],(self.draw_radius))
+        pygame.draw.circle(self.surface,self.colour,[self.draw_x,self.draw_y],(self.draw_radius))
     #draws the body as a circle on the given surface with a specific colour.
 
 
@@ -134,8 +134,8 @@ class body: #this is the parent class for any object in the simulation. This can
             print("Error: y position must be a number")
             self.y = 0
         
-        self.draw_x = self.x/metres_per_pixel
-        self.draw_y = self.y/metres_per_pixel
+        self.draw_x = zoom * self.x/metres_per_pixel
+        self.draw_y = zoom * self.y/metres_per_pixel
 #I will have to run body.draw() after this each time when I want to animate it
 
 
@@ -156,6 +156,11 @@ class body: #this is the parent class for any object in the simulation. This can
 class satellite(body): # Class for satellites
     def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass,mysunxpos,mysunypos,my_sun_mass,myv0,mytheta):
         super().__init__(myrad,myxpos,myypos,mycol,mysurf,mymass) # Constructor for parent class
+
+        self.draw_radius = self.radius * zoom /metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
+        if self.draw_radius < 5: #if the draw radius is less than 5 pixels, it will not be visible, so I will set it to 5 pixels
+            self.draw_radius = 5
+
 
         try :
             self.sunxpos = float(mysunxpos) #x position of sun that it orbits
@@ -233,9 +238,10 @@ class satellite(body): # Class for satellites
             print("Error: y position must be a number")
             self.y = 0
 
-        self.draw_x = self.x/metres_per_pixel
-        self.draw_y = self.y/metres_per_pixel
         self.updatedistance()
+
+        self.draw_x = zoom * self.x/metres_per_pixel
+        self.draw_y = zoom * self.y/metres_per_pixel
 
 
 #integration and maths
