@@ -9,12 +9,52 @@ sqrt2 = 1.4142135623730950488016887242096980785696718753769
 G = 6.67 * 10 ** (-11) # gravitational constant
 dt =0.01 # maths timestep
 
-zoom = 1 # zoom factor for drawing, 1 = no zoom, 2 = 2x zoom, 0.5 = 0.5x zoom
-metres_per_pixel = 1*10**9 #scaling factor for drawing, 1 pixel = 10^11 metres
+
+
+
+zoom = 1 # zoom factor for drawing, 1 pixel = 10^9 metres
+def set_zoom(new_zoom):
+    global zoom
+    try:
+        zoom = float(new_zoom)
+    except ValueError:
+        print("Error: zoom must be a number")
+
+def get_zoom():
+    return zoom
+
+metres_per_pixel = 1*10**9 #scaling factor for drawing, 1 pixel = 10^9 metres
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 class body: #this is the parent class for any object in the simulation. This can either be a "sun" or satellite
     global surfaces_list
+    global zoom
     def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass): #__init__ function is the constructor for the class which includes input validation
 
         try :
@@ -138,6 +178,23 @@ class body: #this is the parent class for any object in the simulation. This can
         self.draw_y = zoom * self.y/metres_per_pixel
 #I will have to run body.draw() after this each time when I want to animate it
 
+    def update_drawing(self):
+        self.draw_radius = self.radius * zoom /metres_per_pixel
+        print("poszoom ", zoom)
+        print("sun draw radius: ", self.draw_radius)
+        print("sun draw x: ", self.draw_x)
+        print("sun draw y: ", self.draw_y)
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -242,6 +299,17 @@ class satellite(body): # Class for satellites
 
         self.draw_x = zoom * self.x/metres_per_pixel
         self.draw_y = zoom * self.y/metres_per_pixel
+
+
+    def update_drawing(self):
+        self.draw_radius = self.radius * zoom /metres_per_pixel
+        self.draw_x = zoom * self.x/metres_per_pixel
+        self.draw_y = zoom * self.y/metres_per_pixel
+        print("satellite draw radius: ", self.draw_radius)
+        print("satellite draw x: ", self.draw_x)
+        print("satellite draw y: ", self.draw_y)
+
+
 
 
 #integration and maths

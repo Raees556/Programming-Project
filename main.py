@@ -5,6 +5,7 @@ from surfaces import *
 from test_body import *
 pygame.init()
 
+set_zoom(1)
 dt = 0.01 #the physics time step
 running = True
 clock = pygame.time.Clock()
@@ -15,25 +16,33 @@ sun.draw()
 
 #test sun object
 
-earth = satellite(6.37*10**6, sun.getx() + 149.6*10**9, sun.gety(), [58, 179, 242],animation_window,5.97*10**24,centre_x,centre_y,1.99*10**30,0,0)
+earth = satellite(6.37*10**6, sun.getx() + 149.6*10**9, sun.gety(), [58, 179, 242],animation_window,5.97*10**24,sun.getx(),sun.gety(),1.99*10**30,0,0)
 earth.draw()
 
-print(earth.distance)
-print(earth.draw_radius)
-print(sun.draw_radius)
-print(earth.draw_x)
-print(earth.draw_y)
-print(sun.draw_x)
-print(sun.draw_y)
-print(earth.getx())
-print(earth.gety())
-print(sun.getx())
-print(sun.gety())
+def test_coords():
+    print(earth.distance)
+    print(earth.draw_radius)
+    print(sun.draw_radius)
+    print(earth.draw_x)
+    print(earth.draw_y)
+    print(sun.draw_x)
+    print(sun.draw_y)
+    print(earth.getx())
+    print(earth.gety())
+    print(sun.getx())
+    print(sun.gety())
+    print("")
+    print("")
 
 #test()
 
-
-
+def update_display():
+    sun.update_drawing()
+    earth.update_drawing()
+    sun.draw()
+    earth.draw()
+    screen.blit(animation_window,(animation_window_left,animation_window_top))
+    pygame.display.flip()
 
 
 
@@ -46,6 +55,21 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+
+        elif event.type == pygame.MOUSEWHEEL:
+            if event.y > 0:
+                newzoom = get_zoom() * 1.1
+                set_zoom(newzoom)
+                print("Zoom: ", get_zoom())
+            elif event.y < 0:
+                newzoom = get_zoom() / 1.1
+                set_zoom(newzoom)
+                print("Zoom: ", get_zoom())
+
+            #update_display()
+
+        
         #while clock.tick(30) !=0: #clock.tick(n) returns the milliseconds since the last frame was updated
             #check for input and validate following flowchart steps
             #process inputs
@@ -55,8 +79,7 @@ while running:
             #update pygame graphics
             #check for collisions
             #draw satellites
-    
-    screen.blit(animation_window,(animation_window_left,animation_window_top))
-    pygame.display.flip()
+    animation_window.fill((47,40,94))
+    update_display()
 
     clock.tick(30) # limits the FPS to 30
