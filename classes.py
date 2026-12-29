@@ -11,7 +11,7 @@ dt =0.01 # maths timestep
 
 class body: #this is the parent class for any object in the simulation. This can either be a "sun" or satellite
     global surfaces_list
-    def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass):
+    def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass): #__init__ function is the constructor for the class which includes input validation
 
         try :
             self.radius = float(myrad)
@@ -22,23 +22,25 @@ class body: #this is the parent class for any object in the simulation. This can
             else:
                 self.draw_radius = 150
                 # draws the body with a set radius according to its real radius, so that scaling is consistent
-        
         except ValueError:
             print("Error: radius must be a number")
             self.radius = 0
             self.draw_radius = 0
+
         
         try:
             self.x = float(myxpos) #xposition
         except ValueError:
             print("Error: x position must be a number")
             self.x = 0
+
         
         try:
             self.y = float(myypos) #yposition
         except ValueError:
             print("Error: y position must be a number")
             self.y = 0
+
         
         try:
             self.mass = float(mymass) #mass of body
@@ -46,13 +48,14 @@ class body: #this is the parent class for any object in the simulation. This can
             print("Error: mass must be a number")
             self.mass = 0
 
-        if isinstance(mycol,list) and len(mycol) == 3:
+
+        if isinstance(mycol,list) and len(mycol) == 3: #checks if colour is a list of length 3
             flag = True
             for i in mycol:
-                if not isinstance(i,int):
+                if not isinstance(i,int): #checks if each element of the list is an integer
                     flag = False
             if flag:
-                self.colour = mycol
+                self.colour = mycol #if all checks pass, colour is set to the input list
             else:
                 print("Error: colour must be a list of 3 integers")
                 self.colour = [0,0,0]
@@ -60,7 +63,8 @@ class body: #this is the parent class for any object in the simulation. This can
             print("Error: colour must be a list of 3 integers")
             self.colour = [0,0,0]
 
-        if mysurf in surfaces_list:
+
+        if mysurf in surfaces_list: #all surfaces are stored in a list, so this checks if the input surface is in that list
             self.surface = mysurf #surface it will be drawn on
         else:
             print("Error: surface is not defined")
@@ -74,26 +78,69 @@ class body: #this is the parent class for any object in the simulation. This can
 
 
 
-#getter and setter functions
+
+
+
+#getter and setter functions, all setter functions have input validation
     def getx(self):
         return self.x
         
     def gety(self):
         return self.y
 
+
     def changecolour(self,newcol):
-        self.colour = newcol
+        if isinstance(newcol,list) and len(newcol) == 3: #checks if colour is a list of length 3
+            flag = True
+            for i in newcol:
+                if not isinstance(i,int): #checks if each element of the list is an integer
+                    flag = False
+            if flag:
+                self.colour = newcol #if all checks pass, colour is set to the input list
+            else:
+                print("Error: colour must be a list of 3 integers")
+                self.colour = [0,0,0]
+        else:
+            print("Error: colour must be a list of 3 integers")
+            self.colour = [0,0,0]
     # I will need to re-draw the object after this to update the colour
+
 
     def getmass(self):
         return self.mass
     
     def setmass(self,newmass):
-        self.mass = newmass
+        try:
+            self.mass = float(newmass)
+        except ValueError:
+            print("Error: mass must be a number")
+
 
     def updatepos(self,newx,newy):
-        self.x = newx
-        self.y = newy #I will have to run body.draw() after this each time when I want to animate it
+        try:
+            self.x = float(newx) #xposition
+        except ValueError:
+            print("Error: x position must be a number")
+            self.x = 0
+
+        
+        try:
+            self.y = float(newy) #yposition
+        except ValueError:
+            print("Error: y position must be a number")
+            self.y = 0
+#I will have to run body.draw() after this each time when I want to animate it
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -151,6 +198,8 @@ class satellite(body): # Class for satellites
         self.vy = self.v*math.sin(self.theta) #x and y componentsof initial velocity
 
 
+#getter and setter methods with input validation
+
     def updatedistance(self):
         self.dx = self.sunxpos - self.x
         self.dy = self.sunypos - self.y
@@ -163,7 +212,24 @@ class satellite(body): # Class for satellites
         return self.distance
 
 
+    def updatepos(self,newx,newy):
+        try:
+            self.x = float(newx) #xposition
+        except ValueError:
+            print("Error: x position must be a number")
+            self.x = 0
 
+        
+        try:
+            self.y = float(newy) #yposition
+        except ValueError:
+            print("Error: y position must be a number")
+            self.y = 0
+
+        self.updatedistance()
+
+
+#integration and maths
     def calcf(self):
         f = (G* self.mb *self.mass) / self.distance*self.distance
         fx =  f * (self.dx/self.distance)
