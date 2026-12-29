@@ -10,15 +10,22 @@ running = True
 clock = pygame.time.Clock()
 
 #myrad,myxpos,myypos,mycol,mysurf,mymass
-sun = body(6.96*10**8, animation_window_width/2,animation_window_height/2, [245, 142, 20],animation_window,1.99*10**30)
+sun = body(6.96*10**8, centre_x, centre_y, [245, 142, 20],animation_window,1.99*10**30)
 sun.draw()
 
 #test sun object
 
-earth = satellite(6.37*10**6, animation_window_width/2 + 50,animation_window_height/2+ 50, [58, 179, 242],animation_window,5.97*10**24,animation_window_width/2,animation_window_height/2,1.99*10**30,0,0)
+earth = satellite(6.37*10**6, sun.getx() + 149.6*10**9, sun.gety(), [58, 179, 242],animation_window,5.97*10**24,centre_x,centre_y,1.99*10**30,0,0)
 earth.draw()
 
 test()
+
+
+
+
+
+
+
 
 pygame.display.flip()
 while running:

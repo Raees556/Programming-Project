@@ -37,6 +37,9 @@ animation_window_height  = height
 animation_window_left = 0
 animation_window_top =0
 
+centre_x = animation_window_width/2
+centre_y = animation_window_height/2
+
 animation_window = pygame.Surface((animation_window_width, animation_window_height))
 surfaces_list.append(animation_window)
 animation_rectangle = pygame.Rect((animation_window_left,animation_window_top),(animation_window_width,animation_window_height))

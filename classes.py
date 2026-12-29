@@ -9,19 +9,19 @@ sqrt2 = 1.4142135623730950488016887242096980785696718753769
 G = 6.67 * 10 ** (-11) # gravitational constant
 dt =0.01 # maths timestep
 
+zoom = 1 # zoom factor for drawing, 1 = no zoom, 2 = 2x zoom, 0.5 = 0.5x zoom
+metres_per_pixel = 1*10**7 #scaling factor for drawing, 1 pixel = 10^7 metres
+
+
 class body: #this is the parent class for any object in the simulation. This can either be a "sun" or satellite
     global surfaces_list
     def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass): #__init__ function is the constructor for the class which includes input validation
 
         try :
             self.radius = float(myrad)
-            if myrad/(1*10**7) < 1:
-                self.draw_radius = 50
-            elif myrad/(1*10**7) < 50:
-                self.draw_radius = 100
-            else:
-                self.draw_radius = 150
-                # draws the body with a set radius according to its real radius, so that scaling is consistent
+            self.draw_radius = self.radius/metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
+            if self.draw_radius < 40: #if the draw radius is less than 40 pixels, it will not be visible, so I will set it to 40 pixels
+                self.draw_radius = 40
         except ValueError:
             print("Error: radius must be a number")
             self.radius = 0
@@ -30,16 +30,20 @@ class body: #this is the parent class for any object in the simulation. This can
         
         try:
             self.x = float(myxpos) #xposition
+            self.draw_x = self.x/metres_per_pixel #draw_x is the x position in pixels, so that it can be drawn on the surface
         except ValueError:
             print("Error: x position must be a number")
             self.x = 0
+            self.draw_x = 0
 
         
         try:
             self.y = float(myypos) #yposition
+            self.draw_y = self.y/metres_per_pixel #draw_y is the y position in pixels, so that it can be drawn on the surface
         except ValueError:
             print("Error: y position must be a number")
             self.y = 0
+            self.draw_y = 0
 
         
         try:
@@ -129,6 +133,9 @@ class body: #this is the parent class for any object in the simulation. This can
         except ValueError:
             print("Error: y position must be a number")
             self.y = 0
+        
+        self.draw_x = self.x/metres_per_pixel
+        self.draw_y = self.y/metres_per_pixel
 #I will have to run body.draw() after this each time when I want to animate it
 
 
@@ -226,6 +233,8 @@ class satellite(body): # Class for satellites
             print("Error: y position must be a number")
             self.y = 0
 
+        self.draw_x = self.x/metres_per_pixel
+        self.draw_y = self.y/metres_per_pixel
         self.updatedistance()
 
 
