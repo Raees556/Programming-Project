@@ -11,11 +11,11 @@ running = True
 clock = pygame.time.Clock()
 
 #myrad,myxpos,myypos,mycol,mysurf,mymass
-sun = body(6.96*10**8, 0,0, [245, 142, 20],animation_window,1.99*10**30)
+
+sun = body(6.96*10**8, 0,0, [245, 142, 20],animation_window,1.99*10**30) # second and third arguments are the x and y coordinates of the sun in meters
 sun.draw()
 
-#test sun object
-
+# second and third arguments are the x and y coordinates of the earth in metres, at the orbit radius away from the sun's coordinates
 earth = satellite(6.37*10**6, sun.getx() + 149.6*10**9, sun.gety(), [58, 179, 242],animation_window,5.97*10**24,sun.getx(),sun.gety(),1.99*10**30,0,0)
 earth.draw()
 
@@ -79,7 +79,9 @@ while running:
             #update pygame graphics
             #check for collisions
             #draw satellites
-    animation_window.fill((47,40,94))
-    update_display()
+    #animation_window.fill((47,40,94))
+    #update_display()
+    #screen.blit(animation_window,(animation_window_left,animation_window_top))
+    #pygame.display.flip()
 
     clock.tick(30) # limits the FPS to 30
