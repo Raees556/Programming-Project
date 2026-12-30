@@ -57,16 +57,16 @@ while running:
             running = False
 
 
-        elif event.type == pygame.MOUSEWHEEL:
-            if event.y > 0:
-                newzoom = get_zoom() * 1.1
-                set_zoom(newzoom)
-                print("Zoom: ", get_zoom())
-            elif event.y < 0:
-                newzoom = get_zoom() / 1.1
-                set_zoom(newzoom)
-                print("Zoom: ", get_zoom())
+        elif (event.type == pygame.MOUSEWHEEL and event.y<0) or event == pygame.K_UP: #increases zoom if scroll up or up arrow
+            newzoom = get_zoom() * 1.1
+            set_zoom(newzoom)
+            print("Zoom: ", get_zoom())
 
+        elif (event.type == pygame.MOUSEWHEEL and event.y>0) or event == pygame.K_DOWN: #lowers zoom if scroll down or down arrow
+            newzoom = get_zoom() / 1.1
+            set_zoom(newzoom)
+            print("Zoom: ", get_zoom())
+            
             #update_display()
 
         
