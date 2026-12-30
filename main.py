@@ -5,7 +5,8 @@ from surfaces import *
 from test_body import *
 pygame.init()
 
-set_zoom(1)
+set_zoom(1) #initial zoom level, 1 pixel = 10^9 metres
+
 dt = 0.01 #the physics time step
 running = True
 clock = pygame.time.Clock()
@@ -57,15 +58,18 @@ while running:
             running = False
 
 
-        elif (event.type == pygame.MOUSEWHEEL and event.y<0) or event == pygame.K_UP: #increases zoom if scroll up or up arrow
-            newzoom = get_zoom() * 1.1
-            set_zoom(newzoom)
-            print("Zoom: ", get_zoom())
+        elif event.type == pygame.KEYDOWN or event.type == pygame.MOUSEWHEEL:
+            print("event.key: ", event.key)
+            if event.key == pygame.K_UP or event.y<0:
+                newzoom = get_zoom() * 1.1
+                set_zoom(newzoom)
+                print("Zoom: ", get_zoom())
 
-        elif (event.type == pygame.MOUSEWHEEL and event.y>0) or event == pygame.K_DOWN: #lowers zoom if scroll down or down arrow
-            newzoom = get_zoom() / 1.1
-            set_zoom(newzoom)
-            print("Zoom: ", get_zoom())
+            elif event.key == pygame.K_DOWN or event.y>0:
+                newzoom = get_zoom() / 1.1
+                set_zoom(newzoom)
+                print("Zoom: ", get_zoom())
+
             
             #update_display()
 
@@ -80,7 +84,7 @@ while running:
             #check for collisions
             #draw satellites
     #animation_window.fill((47,40,94))
-    #update_display()
+    update_display()
     #screen.blit(animation_window,(animation_window_left,animation_window_top))
     #pygame.display.flip()
 

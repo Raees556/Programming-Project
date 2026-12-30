@@ -13,6 +13,8 @@ dt =0.01 # maths timestep
 
 
 zoom = 1 # zoom factor for drawing, 1 pixel = 10^9 metres
+
+
 def set_zoom(new_zoom):
     global zoom
     try:
@@ -178,9 +180,9 @@ class body: #this is the parent class for any object in the simulation. This can
         self.draw_y = zoom * self.y/metres_per_pixel
 #I will have to run body.draw() after this each time when I want to animate it
 
-    def update_drawing(self):
+    def update_drawing(self):  # updates the radius of the satellite based on the current zoom level and position
         self.draw_radius = self.radius * zoom /metres_per_pixel
-        print("poszoom ", zoom)
+        print("poszoom ", zoom) #this is the zoom which is used in classes.py, named differently to check consistency
         print("sun draw radius: ", self.draw_radius)
         print("sun draw x: ", self.draw_x)
         print("sun draw y: ", self.draw_y)
@@ -301,7 +303,7 @@ class satellite(body): # Class for satellites
         self.draw_y = zoom * self.y/metres_per_pixel
 
 
-    def update_drawing(self):
+    def update_drawing(self): # updates the drawing coordinates and radius of the satellite based on the current zoom level and position
         self.draw_radius = self.radius * zoom /metres_per_pixel
         self.draw_x = zoom * self.x/metres_per_pixel
         self.draw_y = zoom * self.y/metres_per_pixel
