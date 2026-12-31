@@ -58,18 +58,30 @@ while running:
             running = False
 
 
-        elif event.type == pygame.KEYDOWN or event.type == pygame.MOUSEWHEEL:
-            print("event.key: ", event.key)
-            if event.key == pygame.K_UP or event.y<0:
+        elif event.type == pygame.KEYDOWN:
+            print("key event: ", event)
+            if event.key == pygame.K_UP:
                 newzoom = get_zoom() * 1.1
                 set_zoom(newzoom)
                 print("Zoom: ", get_zoom())
 
-            elif event.key == pygame.K_DOWN or event.y>0:
+            elif event.key == pygame.K_DOWN:
                 newzoom = get_zoom() / 1.1
                 set_zoom(newzoom)
                 print("Zoom: ", get_zoom())
 
+
+        elif event.type == pygame.MOUSEWHEEL:
+            print("scroll event: ", event)
+            if event.y>0:
+                newzoom = get_zoom() * 1.1
+                set_zoom(newzoom)
+                print("Zoom: ", get_zoom())
+
+            elif event.y<0:
+                newzoom = get_zoom() / 1.1
+                set_zoom(newzoom)
+                print("Zoom: ", get_zoom())
             
             #update_display()
 
@@ -83,7 +95,7 @@ while running:
             #update pygame graphics
             #check for collisions
             #draw satellites
-    #animation_window.fill((47,40,94))
+    animation_window.fill((47,40,94))
     update_display()
     #screen.blit(animation_window,(animation_window_left,animation_window_top))
     #pygame.display.flip()

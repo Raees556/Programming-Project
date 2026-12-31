@@ -182,6 +182,8 @@ class body: #this is the parent class for any object in the simulation. This can
 
     def update_drawing(self):  # updates the radius of the satellite based on the current zoom level and position
         self.draw_radius = self.radius * zoom /metres_per_pixel
+        if self.draw_radius < 20: #fixing minimum radius after zooming
+            self.draw_radius = 20
         print("poszoom ", zoom) #this is the zoom which is used in classes.py, named differently to check consistency
         print("sun draw radius: ", self.draw_radius)
         print("sun draw x: ", self.draw_x)
@@ -299,14 +301,16 @@ class satellite(body): # Class for satellites
 
         self.updatedistance()
 
-        self.draw_x = zoom * self.x/metres_per_pixel
-        self.draw_y = zoom * self.y/metres_per_pixel
+        self.draw_x = self.sunxpos + zoom * self.x/metres_per_pixel
+        self.draw_y = self.sunypos + zoom * self.y/metres_per_pixel
 
 
     def update_drawing(self): # updates the drawing coordinates and radius of the satellite based on the current zoom level and position
         self.draw_radius = self.radius * zoom /metres_per_pixel
-        self.draw_x = zoom * self.x/metres_per_pixel
-        self.draw_y = zoom * self.y/metres_per_pixel
+        if self.draw_radius < 5: #fixing minimum radius after zooming
+            self.draw_radius = 5
+        self.draw_x = self.sunxpos + zoom * self.x/metres_per_pixel
+        self.draw_y = self.sunypos + zoom * self.y/metres_per_pixel
         print("satellite draw radius: ", self.draw_radius)
         print("satellite draw x: ", self.draw_x)
         print("satellite draw y: ", self.draw_y)
