@@ -3,13 +3,10 @@ import math
 from classes import *
 from surfaces import *
 from test_body import *
+import time
 pygame.init()
 
 set_zoom(1) #initial zoom level, 1 pixel = 10^9 metres
-
-dt = 0.01 #the physics time step
-running = True
-clock = pygame.time.Clock()
 
 #myrad,myxpos,myypos,mycol,mysurf,mymass
 # second and third arguments are the x and y coordinates of the sun in meters
@@ -49,20 +46,37 @@ def update_display():
     pygame.display.flip()
 
 
+def euler_animate(dt):
+    earth.euler(dt)
+    update_display()
+
+earth.set_velocity(29780) # setting the initial velocity of the earth to 29,780 m/s, which is the average orbital speed of the earth
+
+
+dt = 0 #the physics time step
+running = True
+clock = pygame.time.Clock()
+prev_time = time.time()
 
 
 
 pygame.display.flip()
 while running:
 
-    event = pygame.event.poll()
+    clock.tick(30) # limits the FPS to 30
+    now = time.time()
+    dt = now - prev_time # now-prev_tiem is the time taken for the last frame in seconds
+    prev_time = now
+
+    euler_animate(dt)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
 
         if event.type == pygame.KEYDOWN:
-            print("key event: ", event)
+            #print("key event: ", event)
             if event.key == pygame.K_UP:
                 newzoom = get_zoom() * 1.1
                 set_zoom(newzoom)
@@ -75,7 +89,7 @@ while running:
 
 
         if event.type == pygame.MOUSEWHEEL:
-            print("scroll event: ", event)
+            #print("scroll event: ", event)
             if event.y>0:
                 newzoom = get_zoom() * 1.1
                 set_zoom(newzoom)
@@ -98,9 +112,11 @@ while running:
             #update pygame graphics
             #check for collisions
             #draw satellites
+
+
+
+            
     animation_window.fill((47,40,94))
     update_display()
     #screen.blit(animation_window,(animation_window_left,animation_window_top))
     #pygame.display.flip()
-
-    clock.tick(30) # limits the FPS to 30

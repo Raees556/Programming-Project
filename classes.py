@@ -7,8 +7,6 @@ sqrt2 = 1.4142135623730950488016887242096980785696718753769
 #math.sqrt function is inefficient, so I have a variable to hold sqrt2 so that I do not have to run it each time
  
 G = 6.67 * 10 ** (-11) # gravitational constant
-dt =0.01 # maths timestep
-
 
 
 
@@ -27,8 +25,9 @@ def get_zoom():
 
 metres_per_pixel = 1*10**9 #scaling factor for drawing, 1 pixel = 10^9 metres
 
-
-
+#constants which are added to the radii, used for scaling
+sun_draw_radius_constant =20
+satellite_draw_radius_constant =2
 
 
 
@@ -61,9 +60,8 @@ class body: #this is the parent class for any object in the simulation. This can
 
         try :
             self.radius = float(myrad)
-            self.draw_radius = self.radius * zoom /metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
-            if self.draw_radius < 20: #if the draw radius is less than 20 pixels, it will not be visible, so I will set it to 20 pixels
-                self.draw_radius = 20
+            self.draw_radius = 5 + (sun_draw_radius_constant*1*10**9 + self.radius) * zoom /metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
+
         except ValueError:
             print("Error: radius must be a number")
             self.radius = 0
@@ -187,9 +185,8 @@ class body: #this is the parent class for any object in the simulation. This can
 #I will have to run body.draw() after this each time when I want to animate it
 
     def update_drawing(self):  # updates the radius of the satellite based on the current zoom level and position
-        self.draw_radius = self.radius * zoom /metres_per_pixel
-        if self.draw_radius < 20: #fixing minimum radius after zooming
-            self.draw_radius = 20
+        self.draw_radius = 5+ (sun_draw_radius_constant*1*10**9 + self.radius) * zoom /metres_per_pixel
+
         """print("poszoom ", zoom) #this is the zoom which is used in classes.py, named differently to check consistency
         print("sun draw radius: ", self.draw_radius)
         print("sun draw x: ", self.draw_x)
@@ -224,9 +221,8 @@ class satellite(body): # Class for satellites
     def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass,my_sun,myv0,mytheta):
         super().__init__(myrad,myxpos,myypos,mycol,mysurf,mymass) # Constructor for parent class
 
-        self.draw_radius = self.radius * zoom /metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
-        if self.draw_radius < 5: #if the draw radius is less than 5 pixels, it will not be visible, so I will set it to 5 pixels
-            self.draw_radius = 5
+        self.draw_radius = 2 + (satellite_draw_radius_constant*1*10**9 + self.radius) * zoom /metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
+
 
         try:
             self.sun = my_sun # sun object which the satellite is orbiting
@@ -266,7 +262,16 @@ class satellite(body): # Class for satellites
         self.vy = self.v*math.sin(self.theta) #x and y componentsof initial velocity
 
 
+#setter
+    def set_velocity(self,newv):
+        try:
+            self.v = float(newv) # initial velocity
+        except ValueError:
+            print("Error: initial velocity must be a number")
+            self.v = 0
 
+        self.vx = self.v*math.cos(self.theta)
+        self.vy = self.v*math.sin(self.theta) #x and y componentsof initial velocity
 
 
 
@@ -278,6 +283,7 @@ class satellite(body): # Class for satellites
         self.dx = self.sun.x - self.x
         self.dy = self.sun.y - self.y
         self.distance = math.sqrt((self.dx**2)+(self.dy**2))
+        print("distance: ",self.distance)
         #updating distance from the sun - as this will change as the satellite moves
 
 
@@ -301,14 +307,10 @@ class satellite(body): # Class for satellites
 
         self.updatedistance()
 
-        self.draw_x = self.sun.draw_x + zoom * self.x/metres_per_pixel
-        self.draw_y = self.sun.draw_y + zoom * self.y/metres_per_pixel
-
 
     def update_drawing(self): # updates the drawing coordinates and radius of the satellite based on the current zoom level and position
-        self.draw_radius = self.radius * zoom /metres_per_pixel
-        if self.draw_radius < 5: #fixing minimum radius after zooming
-            self.draw_radius = 5
+        self.draw_radius = 2 + (satellite_draw_radius_constant*1*10**9 + self.radius) * zoom /metres_per_pixel
+
         self.draw_x = self.sun.draw_x + zoom * self.x/metres_per_pixel
         self.draw_y = self.sun.draw_y + zoom * self.y/metres_per_pixel
         #print("satellite draw radius: ", self.draw_radius)
@@ -328,6 +330,9 @@ class satellite(body): # Class for satellites
         f = (G* self.sun.mass *self.mass) / self.distance*self.distance
         fx =  f * (self.dx/self.distance)
         fy = f * (self.dy/self.distance)
+        print("force, ", f )
+        print("force x: ", fx)
+        print("force y: ", fy)
         return(fx,fy)
     # calculates the force on the satellite due to gravitational attraction to the sun
 
@@ -343,27 +348,29 @@ class satellite(body): # Class for satellites
 
 
 
-    def euler(self):
+    def euler(self, dt):
         ax,ay = self.calcacc()
-        vx = vx + ax * dt
-        vy = vy + ay * dt
-        x = x + vx * dt
-        y = y +vy * dt
-        satellite.updatepos(x,y)
-        satellite.updatedistance()
+        self.vx = self.vx + ax * dt
+        self.vy = self.vy + ay * dt
+        self.x = self.x + self.vx * dt
+        self.y = self.y + self.vy * dt
+        self.updatepos(self.x, self.y)
+        self.updatedistance()
+        #print("satellite draw_x: ", self.draw_x)
+        #print("satellite draw_y: ", self.draw_y)
         #calculates the new x and y coordinates from acceleration using euler integration
 
 
 
 
-    def verlet(self):
+    def verlet(self, dt):
         ax,ay = self.calcacc()
-        x = x + vx*dt + 0.5 * ax * dt * dt
-        y = y + vy*dt + 0.5 * ay * dt * dt
-        vx = vx + ax * dt
-        vy = vy + ay * dt
-        satellite.updatepos(x,y)
-        satellite.updatedistance()
+        self.x = self.x + self.vx*dt + 0.5 * ax * dt * dt
+        self.y = self.y + self.vy*dt + 0.5 * ay * dt * dt
+        self.vx = self.vx + ax * dt
+        self.vy = self.vy + ay * dt
+        self.updatepos(self.x, self.y)
+        self.updatedistance()
         #calculates the new x and y coordinates from acceleration using euler integration
 
 
