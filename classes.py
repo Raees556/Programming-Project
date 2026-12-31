@@ -127,6 +127,12 @@ class body: #this is the parent class for any object in the simulation. This can
 
 
 
+
+
+
+
+
+
 #getter and setter functions, all setter functions have input validation
     def getx(self):
         return self.x
@@ -184,11 +190,11 @@ class body: #this is the parent class for any object in the simulation. This can
         self.draw_radius = self.radius * zoom /metres_per_pixel
         if self.draw_radius < 20: #fixing minimum radius after zooming
             self.draw_radius = 20
-        print("poszoom ", zoom) #this is the zoom which is used in classes.py, named differently to check consistency
+        """print("poszoom ", zoom) #this is the zoom which is used in classes.py, named differently to check consistency
         print("sun draw radius: ", self.draw_radius)
         print("sun draw x: ", self.draw_x)
         print("sun draw y: ", self.draw_y)
-
+"""
 
 
 
@@ -215,45 +221,34 @@ class body: #this is the parent class for any object in the simulation. This can
 
 
 class satellite(body): # Class for satellites
-    def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass,mysunxpos,mysunypos,my_sun_mass,myv0,mytheta):
+    def __init__(self,myrad,myxpos,myypos,mycol,mysurf,mymass,my_sun,myv0,mytheta):
         super().__init__(myrad,myxpos,myypos,mycol,mysurf,mymass) # Constructor for parent class
 
         self.draw_radius = self.radius * zoom /metres_per_pixel #draw_radius is the radius in pixels, so that it can be drawn on the surface
         if self.draw_radius < 5: #if the draw radius is less than 5 pixels, it will not be visible, so I will set it to 5 pixels
             self.draw_radius = 5
 
-
-        try :
-            self.sunxpos = float(mysunxpos) #x position of sun that it orbits
-        except ValueError:
-            print("Error: sun x position must be a number")
-            self.sunxpos = 0
-        
         try:
-            self.sunypos = float(mysunypos) #y position of sun that it orbits
+            self.sun = my_sun # sun object which the satellite is orbiting
         except ValueError:
-            print("Error: sun y position must be a number")
-            self.sunypos = 0
+            print("Error: sun must be a body object")
+            self.sun = None
 
         try:
-            self.mb = float(my_sun_mass) # mass of the sun that it orbits
-        except ValueError:
-            print("Error: sun mass must be a number")
-            self.mb = 0
-        
-        try:
-            self.dx = float(self.sunxpos) - float(self.x) # x distance between the sun and the satellite
+            self.dx = float(self.sun.x) - float(self.x) # x distance between the sun and the satellite
         except ValueError:
             print("Error: sun x position must be a number")
             self.dx = 0
 
         try:
-            self.dy = float(self.sunypos) - float(self.y)# y distance between the sun and the satellite
+            self.dy = float(self.sun.y) - float(self.y)# y distance between the sun and the satellite
         except ValueError:
             print("Error: sun y position must be a number")
             self.dy = 0
 
+
         self.distance = math.sqrt((self.dx**2)+(self.dy**2) )# distance is the distance between the sun and the satellite
+
 
         try:
             self.v = float(myv0) # initial velocity
@@ -271,14 +266,19 @@ class satellite(body): # Class for satellites
         self.vy = self.v*math.sin(self.theta) #x and y componentsof initial velocity
 
 
-#getter and setter methods with input validation
+
+
+
+
+
+
+#updating functions for animation
 
     def updatedistance(self):
-        self.dx = self.sunxpos - self.x
-        self.dy = self.sunypos - self.y
+        self.dx = self.sun.x - self.x
+        self.dy = self.sun.y - self.y
         self.distance = math.sqrt((self.dx**2)+(self.dy**2))
         #updating distance from the sun - as this will change as the satellite moves
-
 
 
     def getdistance(self):
@@ -301,26 +301,31 @@ class satellite(body): # Class for satellites
 
         self.updatedistance()
 
-        self.draw_x = self.sunxpos + zoom * self.x/metres_per_pixel
-        self.draw_y = self.sunypos + zoom * self.y/metres_per_pixel
+        self.draw_x = self.sun.draw_x + zoom * self.x/metres_per_pixel
+        self.draw_y = self.sun.draw_y + zoom * self.y/metres_per_pixel
 
 
     def update_drawing(self): # updates the drawing coordinates and radius of the satellite based on the current zoom level and position
         self.draw_radius = self.radius * zoom /metres_per_pixel
         if self.draw_radius < 5: #fixing minimum radius after zooming
             self.draw_radius = 5
-        self.draw_x = self.sunxpos + zoom * self.x/metres_per_pixel
-        self.draw_y = self.sunypos + zoom * self.y/metres_per_pixel
-        print("satellite draw radius: ", self.draw_radius)
-        print("satellite draw x: ", self.draw_x)
-        print("satellite draw y: ", self.draw_y)
+        self.draw_x = self.sun.draw_x + zoom * self.x/metres_per_pixel
+        self.draw_y = self.sun.draw_y + zoom * self.y/metres_per_pixel
+        #print("satellite draw radius: ", self.draw_radius)
+        #print("satellite draw x: ", self.draw_x)
+        #print("satellite draw y: ", self.draw_y)
+
+
+
+
+
 
 
 
 
 #integration and maths
     def calcf(self):
-        f = (G* self.mb *self.mass) / self.distance*self.distance
+        f = (G* self.sun.mass *self.mass) / self.distance*self.distance
         fx =  f * (self.dx/self.distance)
         fy = f * (self.dy/self.distance)
         return(fx,fy)
@@ -371,8 +376,8 @@ class satellite(body): # Class for satellites
 
 
     def circular(self):
-        vcx2 = (G * self.mb) / self.dx
-        vcy2 = (G * self.mb) / self.dy # vc is "velocity for circular", x and y are components
+        vcx2 = (G * self.sun.mass) / self.dx
+        vcy2 = (G * self.sun.mass) / self.dy # vc is "velocity for circular", x and y are components
         vc = math.sqrt(vcx2 + vcy2)
         return(vc)
     #calculates velocity required for a circular orbit

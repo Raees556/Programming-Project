@@ -12,13 +12,16 @@ running = True
 clock = pygame.time.Clock()
 
 #myrad,myxpos,myypos,mycol,mysurf,mymass
-
-sun = body(6.96*10**8, 0,0, [245, 142, 20],animation_window,1.99*10**30) # second and third arguments are the x and y coordinates of the sun in meters
+# second and third arguments are the x and y coordinates of the sun in meters
+sun = body(6.96*10**8, 0,0, [245, 142, 20],animation_window,1.99*10**30) 
 sun.draw()
 
 # second and third arguments are the x and y coordinates of the earth in metres, at the orbit radius away from the sun's coordinates
-earth = satellite(6.37*10**6, sun.getx() + 149.6*10**9, sun.gety(), [58, 179, 242],animation_window,5.97*10**24,sun.getx(),sun.gety(),1.99*10**30,0,0)
+#myrad,myxpos,myypos,mycol,mysurf,mymass,my_sun,myv0,mytheta
+earth = satellite(6.37*10**6, sun.getx() + 149.6*10**9, sun.gety(), [58, 179, 242],animation_window,5.97*10**24,sun,0,0)
 earth.draw()
+
+
 
 def test_coords():
     print(earth.distance)
@@ -58,7 +61,7 @@ while running:
             running = False
 
 
-        elif event.type == pygame.KEYDOWN:
+        if event.type == pygame.KEYDOWN:
             print("key event: ", event)
             if event.key == pygame.K_UP:
                 newzoom = get_zoom() * 1.1
@@ -71,7 +74,7 @@ while running:
                 print("Zoom: ", get_zoom())
 
 
-        elif event.type == pygame.MOUSEWHEEL:
+        if event.type == pygame.MOUSEWHEEL:
             print("scroll event: ", event)
             if event.y>0:
                 newzoom = get_zoom() * 1.1
